@@ -200,7 +200,7 @@ class InquiryReshaper:
         buffer_samples = int(transformation_buffer * sample_rate)
 
         # Label for every inquiry
-        labels = np.zeros(
+        labels: np.ndarray = np.zeros(
             (n_inquiry, trials_per_inquiry), dtype=np.longlong
         )  # maybe this can be configurable? return either class indexes or labels ('nontarget' etc)
         reshaped_data, reshaped_trigger_timing = [], []
@@ -406,7 +406,7 @@ class TrialReshaper(Reshaper):
             map(lambda x: int((x + offset) * sample_rate), timing_info))
 
         # Label for every trial in 0 or 1
-        targetness_labels = np.zeros(len(triggers), dtype=np.longlong)
+        targetness_labels: np.ndarray = np.zeros(len(triggers), dtype=np.longlong)
         reshaped_trials = []
         for trial_idx, (trial_label, trigger) in enumerate(zip(trial_targetness_label, triggers)):
             if trial_label == target_label:

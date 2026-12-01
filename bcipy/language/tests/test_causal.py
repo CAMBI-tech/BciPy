@@ -4,7 +4,9 @@ import unittest
 from operator import itemgetter
 
 import pytest
-from textslinger.exceptions import InvalidLanguageModelException
+
+pytest.importorskip("textslinger")
+from textslinger.exceptions import InvalidLanguageModelException  # noqa: E402
 
 from bcipy.core.symbols import BACKSPACE_CHAR, DEFAULT_SYMBOL_SET, SPACE_CHAR
 from bcipy.exceptions import InvalidSymbolSetException
@@ -35,15 +37,13 @@ class TestCausalLanguageModelAdapter(unittest.TestCase):
         """Test default parameters for GPT-2 model"""
         self.assertEqual(self.gpt2_model.symbol_set, DEFAULT_SYMBOL_SET)
         self.assertTrue(isinstance(self.gpt2_model, CharacterLanguageModel))
-        self.assertEqual(self.gpt2_model.model.left_context, "<|endoftext|>")
-        self.assertEqual(self.gpt2_model.model.device, "cpu")
+        self.assertEqual(self.gpt2_model.lm_device, "cpu")
 
     def test_opt_init(self):
         """Test default parameters for Facebook OPT model"""
         self.assertEqual(self.opt_model.symbol_set, DEFAULT_SYMBOL_SET)
         self.assertTrue(isinstance(self.opt_model, CharacterLanguageModel))
-        self.assertEqual(self.opt_model.model.left_context, "</s>")
-        self.assertEqual(self.opt_model.model.device, "cpu")
+        self.assertEqual(self.opt_model.lm_device, "cpu")
 
     def test_invalid_symbol_set(self):
         """Unsupported responses should raise an exception"""

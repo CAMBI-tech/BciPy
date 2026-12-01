@@ -11,6 +11,7 @@ from sklearn.mixture import GaussianMixture
 from bcipy.core.stimuli import GazeReshaper
 from bcipy.exceptions import SignalException
 from bcipy.signal.model import SignalModel
+from bcipy.signal.model.serialization import load_pickle
 
 warnings.filterwarnings("ignore")  # ignore DeprecationWarnings from tensorflow
 
@@ -100,7 +101,7 @@ class GaussianProcess(SignalModel):
             cov_matrix + np.eye(len(cov_matrix)) * eps)
 
         for idx, sym in enumerate(symbol_set):
-            if self.time_average[sym] == []:
+            if len(self.time_average[sym]) == 0:
                 gaze_log_likelihoods[idx] = -100000  # set a very small value
             else:
                 # Compute the likelihood of the data for each symbol
@@ -131,7 +132,7 @@ class GaussianProcess(SignalModel):
     def load(self, path: Path) -> SignalModel:
         """Load pretrained model from `path`"""
         with open(path, "rb") as f:
-            model = pickle.load(f)
+            model = load_pickle(f)
 
         return model
 
@@ -290,6 +291,6 @@ class GMIndividual(SignalModel):
     def load(self, path: Path) -> SignalModel:
         """Load pretrained model from `path`"""
         with open(path, "rb") as f:
-            model = pickle.load(f)
+            model = load_pickle(f)
 
         return model

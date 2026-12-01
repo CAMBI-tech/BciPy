@@ -8,7 +8,7 @@ on:
 jobs:
   build:
     name: Build distribution 📦
-    runs-on: macos-14
+    runs-on: macos-15
 
     steps:
     - uses: actions/checkout@v4
@@ -17,14 +17,16 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v5
       with:
-        python-version: "3.9"
+        python-version: "3.12"
     - name: update pip & install custom dependencies
       run: |
         python -m pip install --upgrade pip
         brew update
         brew uninstall cmake
         sh scripts/shell/m2chip_install.sh
-        brew install labstreaminglayer/tap/lsl
+    - name: Install KenLM with max order 12 for the custom language models
+      run: |
+        MAX_ORDER=12 python -m pip install --no-cache-dir kenlm==0.3.0
     - name: install dependencies
       run: |
         make dev-install

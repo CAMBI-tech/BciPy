@@ -2,8 +2,6 @@
 
 from typing import Any, Callable, Generator, List, Optional, TextIO
 
-from past.builtins import range
-
 from bcipy.config import DEFAULT_ENCODING
 from bcipy.signal.generator.generator import gen_random_data
 

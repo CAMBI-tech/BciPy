@@ -732,7 +732,7 @@ def visualize_session_data(
         session_path: str,
         parameters: Union[dict, Parameters],
         show=True,
-        save=True) -> Figure:
+        save=True) -> List[Figure]:
     """Visualize Session Data.
 
     This method is used to load and visualize EEG data after a session.

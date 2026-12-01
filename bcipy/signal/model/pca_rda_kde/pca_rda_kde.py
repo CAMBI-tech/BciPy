@@ -14,6 +14,7 @@ from bcipy.signal.model.density_estimation import KernelDensityEstimate
 from bcipy.signal.model.dimensionality_reduction import \
     ChannelWisePrincipalComponentAnalysis
 from bcipy.signal.model.pipeline import Pipeline
+from bcipy.signal.model.serialization import load_pickle
 
 
 class PcaRdaKdeModel(SignalModel):
@@ -228,6 +229,6 @@ class PcaRdaKdeModel(SignalModel):
     def load(self, path: Path) -> SignalModel:
         """Load pretrained model from `path`"""
         with open(path, "rb") as f:
-            model = pickle.load(f)
+            model = load_pickle(f)
 
         return model

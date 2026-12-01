@@ -380,7 +380,7 @@ class VEPDisplay(Display):
             f"Expected stim time: {self.timing_stimuli}; actual run time: {ended_at}"
         )
         self.logger.debug(
-            f"Average frame duration: {ended_at/self.timing_stimuli}")
+            f"Average frame duration: {ended_at / self.timing_stimuli}")
 
     def draw_static(self) -> None:
         """Draw static elements in a stimulus."""

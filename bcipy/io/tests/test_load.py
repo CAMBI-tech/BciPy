@@ -216,14 +216,14 @@ class TestExtractMode(unittest.TestCase):
 class TestModelLoad(unittest.TestCase):
     """Test loading one or more signal models"""
 
-    @patch("bcipy.io.load.pickle.load")
+    @patch("bcipy.io.load.load_pickle")
     @patch("bcipy.io.load.open")
-    def test_load_model(self, open_mock, pickle_mock):
+    def test_load_model(self, open_mock, load_pickle_mock):
         """Test loading a signal model"""
 
         load_signal_model("test-directory")
         open_mock.assert_called_with("test-directory", 'rb')
-        pickle_mock.assert_called_once()
+        load_pickle_mock.assert_called_once()
 
     @patch("bcipy.io.load.load_signal_model")
     @patch("bcipy.io.load.ask_filename")

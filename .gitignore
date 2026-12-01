@@ -41,3 +41,5 @@ data/
 bids/
 !bcipy/simulator/data
 
+# Test reports
+pytest-report.xml

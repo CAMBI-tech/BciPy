@@ -158,6 +158,16 @@ class InvalidSymbolSetException(BciPyCoreException):
     ...
 
 
+class LanguageModelNotInstalledException(BciPyCoreException):
+    """Exception raised when a language model's optional dependencies are not installed.
+
+    Args:
+        message: A descriptive message explaining how to install the model.
+        errors: Optional additional error information.
+    """
+    ...
+
+
 class LanguageModelNameInUseException(BciPyCoreException):
     """Exception raised when attempting to register a duplicate language model.
 

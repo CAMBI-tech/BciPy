@@ -23,6 +23,7 @@ Memmott, T., Koçanaoğulları, A., Lawhead, M., Klee, D., Dudy, S., Fried-Oken,
   - [Table of Contents](#table-of-contents)
   - [Dependencies](#dependencies)
     - [Linux](#linux)
+    - [LabStreamingLayer (LSL)](#labstreaminglayer-lsl)
     - [Windows](#windows)
     - [Mac](#mac)
   - [Installation](#installation)
@@ -87,13 +88,35 @@ Memmott, T., Koçanaoğulları, A., Lawhead, M., Klee, D., Dudy, S., Fried-Oken,
 
 ## Dependencies
 
-This project requires Python 3.9, 3.10 or 3.11.
+This project requires Python 3.11 or 3.12.
 
-It will run on the latest windows (10, 11), linux (ubuntu 22.04) and macos (Sonoma). Other versions may work as well, but are not guaranteed. To see supported versions and operating systems as of this release see our GitHub builds: [BciPy Builds](https://github.com/CAMBI-tech/BciPy/actions/workflows/main.yml). Please see notes below for additional OS specific dependencies before installation can be completed and reference our documentation here: <https://bcipy.github.io/hardware-os-config/>
+It will run on the latest windows (10, 11), linux (ubuntu 22.04) and macOS (14 Sonoma or newer; tested on 15 Sequoia). Other versions may work as well, but are not guaranteed. To see supported versions and operating systems as of this release see our GitHub builds: [BciPy Builds](https://github.com/CAMBI-tech/BciPy/actions/workflows/main.yml). Please see notes below for additional OS specific dependencies before installation can be completed and reference our documentation here: <https://bcipy.github.io/hardware-os-config/>
 
 ### Linux
 
-You will need to install the prerequisites defined in `scripts\shell\linux_requirements.sh` as well as `pip install attrdict3`.
+You will need to install the prerequisites defined in `scripts/shell/linux_requirements.sh` (tested on Ubuntu 22.04). Use `--headless` to also install `xvfb` for running without a display.
+
+On Linux, PsychoPy is installed without its dependencies to avoid wxPython, which has no Linux wheels on PyPI. `make install` does this for you, or run:
+
+```sh
+pip install --upgrade pip
+pip install -e .
+pip install --no-deps PsychoPy==2025.1.1
+```
+
+For PsychoPy's full install, including wxPython, use the prebuilt wheel:
+
+```sh
+sudo apt-get install -y libsdl2-2.0-0 libnotify4
+pip install -f https://extras.wxpython.org/wxPython4/extras/linux/gtk3/ubuntu-22.04/ wxPython==4.2.2
+pip install -e . PsychoPy==2025.1.1
+```
+
+To run the Linux CI build locally in Docker, use `bash scripts/shell/linux_docker_setup.sh`. Run with `--help` to see options, such as the Python version or `--with-wx`.
+
+### LabStreamingLayer (LSL)
+
+No separate install of `liblsl` is required; `pylsl` includes it. On unsupported platforms, install it from the [liblsl releases](https://github.com/sccn/liblsl/releases) and set `PYLSL_LIB` to its location.
 
 ### Windows
 
@@ -120,6 +143,7 @@ If wanting to run the GUI or make changes to the code, you will need to install 
 3. Install BciPy in development mode.
 
   ```sh
+    pip install --upgrade pip
     pip install -e .
   ```
 
@@ -128,8 +152,18 @@ If wanting to run the GUI or make changes to the code, you will need to install 
 If you do not want to run the GUI or make changes to the code, you can install BciPy from PyPi. This will install the package and all dependencies, but will not link it to your local directory. This means that any changes you make to the code will not be reflected in your local installation. This is the recommended installation method if wanting to use the modules without making changes to the BciPy code.
 
 ```sh
+pip install --upgrade pip
 pip install bcipy
 ```
+
+The CAUSAL, NGRAM and MIXTURE language models are optional and require Python 3.12. They use KenLM, which must first be built to support the 12-gram models BciPy uses. Install it, then BciPy with the `custom-lm` extra:
+
+```sh
+MAX_ORDER=12 pip install --no-cache-dir kenlm==0.3.0
+pip install bcipy[custom-lm]          # or, for an editable install: pip install -e ".[custom-lm]"
+```
+
+On Windows, run the first command in Git Bash, or in PowerShell use `$env:MAX_ORDER=12` before `pip install --no-cache-dir kenlm==0.3.0`. `--no-cache-dir` keeps pip from reusing a KenLM build with the default max order of 6.
 
 #### Make install
 
@@ -138,6 +172,12 @@ Alternately, if [Make](http://www.mingw.org/) is installed, you may run the foll
 ```sh
 # install in development mode with all testing and demo dependencies
 make dev-install
+```
+
+After changing dependency versions in `pyproject.toml`, check that they resolve for every supported Python version and platform:
+
+```sh
+make check-deps
 ```
 
 ## Usage
@@ -149,7 +189,7 @@ The BciPy package may be used in two ways: via the command line interface (CLI) 
 To run the package, you will need to import the modules you want to use. For example, to run the the system info module, you can run the following:
 
 ```python
-from bcipy.helpers import system_utils
+from bcipy.helpers import utils as system_utils
 system_utils.get_system_info()
 ```
 

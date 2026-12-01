@@ -1,3 +1,18 @@
+# 2.0.2
+
+- Support Python 3.11 and 3.12; drop Python 3.9 and 3.10
+- Make the CAUSAL, NGRAM and MIXTURE language models optional: `pip install bcipy[custom-lm]` (Python 3.12)
+  - They need KenLM built with a max order of 12, installed first: `MAX_ORDER=12 pip install --no-cache-dir kenlm==0.3.0`
+- Upgrade textslinger to 0.5.0 and rewrite the language model adapters; remove the causal `max_completed` option
+- Upgrade dependencies, including numpy 2.4, torch 2.15, scipy 1.17, mne 1.13 and PsychoPy 2026.2.5
+- Upgrade pylsl to 1.19.1, which bundles liblsl; remove the system liblsl install
+- Fix the Linux CI build: Ubuntu 22.04, PsychoPy installed without wxPython, and failed test runs no longer reported as passing
+- Add `scripts/shell/linux_docker_setup.sh` to run the Linux CI build locally
+- Add `make check-deps` to check that dependencies resolve on every supported platform
+- Handle displays without a readable refresh rate and CPUs without a brand name
+- Load signal models saved with older scikit-learn versions. scikit-learn does not guarantee that saved models work across versions, so retraining models saved with BciPy 2.0.1 or earlier (`bcipy-train`) is recommended
+- Replace `EDFlib-Python` with `edfio`, which mne now uses to export EDF files
+
 # 2.0.1
 
 - Update PsychoPy to 2025.1.1

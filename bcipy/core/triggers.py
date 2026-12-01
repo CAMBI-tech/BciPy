@@ -303,7 +303,7 @@ def read_data(lines: Iterable[str]) -> List[Trigger]:
             triggers.append(trg)
         except (AssertionError, ValueError) as trg_error:
             raise BciPyCoreException(
-                f'Error reading trigger from line {i+1}: {trg_error}'
+                f'Error reading trigger from line {i + 1}: {trg_error}'
             ) from trg_error
     return triggers
 

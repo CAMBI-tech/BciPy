@@ -3,6 +3,7 @@
 shared across modules.
 """
 import importlib
+import importlib.metadata
 import logging
 import os
 import pkgutil
@@ -14,7 +15,6 @@ from enum import Enum
 from pathlib import Path
 from typing import Callable, List, NamedTuple, Optional
 
-import pkg_resources
 import psutil
 import pyglet
 import torch
@@ -132,7 +132,7 @@ def bcipy_version() -> str:
     Gets the current bcipy version. If the current instance of bcipy is a
     git repository, appends the current abbreviated sha hash.
     """
-    version: str = pkg_resources.get_distribution('bcipy').version
+    version: str = importlib.metadata.version('bcipy')
     sha_hash = git_hash()
 
     return f'{version} - {sha_hash}' if sha_hash else version
@@ -146,13 +146,19 @@ def get_screen_info(stim_screen: Optional[int] = None) -> ScreenInfo:
 
     Returns
     -------
-        ScreenInfo(width, height, rate)
+        ScreenInfo(width, height, rate). rate is 0.0 if the refresh rate cannot be determined.
     """
     if stim_screen:
         screen = pyglet.canvas.get_display().get_screens()[stim_screen]
     else:
         screen = pyglet.canvas.get_display().get_default_screen()
-    return ScreenInfo(screen.width, screen.height, screen.get_mode().rate)
+    mode = screen.get_mode()
+    if mode is None:
+        # pyglet cannot read the display mode on some displays (e.g. Xvfb)
+        logging.getLogger(SESSION_LOG_FILENAME).warning(
+            'Unable to determine the screen refresh rate; reporting 0.0 Hz.')
+        return ScreenInfo(screen.width, screen.height, 0.0)
+    return ScreenInfo(screen.width, screen.height, mode.rate)
 
 
 def get_gpu_info() -> List[dict]:
@@ -190,7 +196,7 @@ def get_system_info() -> dict:
         'architecture': platform.machine(),
         'processor': platform.processor(),
         'cpu_count': os.cpu_count(),
-        'cpu_brand': info['brand_raw'],
+        'cpu_brand': info.get('brand_raw', 'unknown'),
         'gpu_available': torch.cuda.is_available(),
         'gpu_count': len(gpu_info),
         'gpu_details': gpu_info,

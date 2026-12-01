@@ -4,13 +4,13 @@ requires = ["setuptools>=61.0", "wheel>=0.37.1"]
 
 [project]
 name = "bcipy"
-version = "2.0.1"
+version = "2.0.2"
 authors = [
     {name="CAMBI", email="cambi_support@googlegroups.com"},
 ]
 description = "Python Software for Brain-Computer Interface Development."
 readme = "README.md"
-requires-python = ">3.8,<3.11"
+requires-python = ">=3.11,<3.13"
 classifiers = [
     'License :: Other/Proprietary License',
     'Topic :: Scientific/Engineering :: Human Machine Interfaces',
@@ -18,65 +18,76 @@ classifiers = [
     'Intended Audience :: End Users/Desktop',
     'Intended Audience :: Developers',
     'Programming Language :: Python',
-    'Programming Language :: Python :: 3.9',
-    'Programming Language :: Python :: 3.10',
+    'Programming Language :: Python :: 3.11',
+    'Programming Language :: Python :: 3.12',
 ]
 
 dependencies = [
-    "textslinger~=0.1.1",
     "attrdict3==2.0.2",
-    "EDFlib-Python==1.0.8",
-    "torch==2.2.0",
-    "construct==2.8.14",
-    "mne==1.6.1",
-    "mne-bids==0.14.0",
-    "pyobjc==7.3;platform_system=='Darwin'",
-    "pybv==0.7.5",
-    "pyo==1.0.5",
+    "edfio==0.4.18",
+    "torch==2.15.0",
+    "construct==2.10.70",
+    "mne==1.13.2",
+    "mne-bids==0.20.0",
+    "pyobjc==13.1;platform_system=='Darwin'",
+    "pybv==0.8.1",
+    "pyo==1.1.0",
     "pyglet<=1.5.27,>=1.4",
-    "PsychoPy==2025.1.1",
-    "openpyxl==3.1.2",
-    "numpy==1.24.4",
-    "sounddevice==0.4.4",
-    "SoundFile==0.12.1",
-    "scipy==1.10.1",
-    "scikit-learn==1.2.2",
+    "PsychoPy==2026.2.5;platform_system!='Linux'",
+    "json-tricks==3.17.3;platform_system=='Linux'",
+    "python-bidi==0.6.12;platform_system=='Linux'",
+    "arabic-reshaper==3.1.0;platform_system=='Linux'",
+    "freetype-py==2.5.1;platform_system=='Linux'",
+    "pyserial==3.5;platform_system=='Linux'",
+    "PyYAML==6.0.4;platform_system=='Linux'",
+    "i18next==0.0.3;platform_system=='Linux'",
+    "requests==2.34.2;platform_system=='Linux'",
+    "six==1.17.0;platform_system=='Linux'",
+    "openpyxl==3.1.5",
+    "numpy==2.4.6",
+    "sounddevice==0.5.6",
+    "SoundFile==0.14.0",
+    "scipy==1.17.1",
+    "scikit-learn==1.9.1",
     "seaborn==0.13.2",
-    "matplotlib==3.7.5",
-    "pylsl==1.16.2",
-    "pandas==2.0.3",
-    "psutil==5.7.2",
-    "Pillow==10.2.0",
+    "matplotlib==3.11.2",
+    "pylsl==1.19.1",
+    "pandas==2.3.3",
+    "psutil==7.2.2",
+    "Pillow==11.3.0",
     "py-cpuinfo==9.0.0",
-    "pyopengl==3.1.7",
-    "PyQt6==6.7.1",
-    "PyQt6-sip==13.8",
-    "pywavelets==1.4.1",
-    "tqdm==4.62.2",
-    "rich==13.9.4",
-    "reportlab==4.2.0",
-    "tables==3.9.1",
-    "pyWinhook==1.6.2;python_version=='3.9' and platform_system=='Windows'",
-    "WxPython==4.2.1;platform_system!='Linux'",
+    "pyopengl==3.1.10",
+    "PyQt6==6.9.1",
+    "PyQt6-sip==13.13.1",
+    "pywavelets==1.9.0",
+    "tqdm==4.70.1",
+    "rich==15.0.0",
+    "reportlab==5.1.0",
+    "tables==3.11.1",
+    "WxPython==4.2.2;platform_system!='Linux'",
 ]
 
 [project.license]
 file = "LICENSE.md"
 
 [project.optional-dependencies]
+custom-lm = [
+    "textslinger[ngram,llm]==0.5.0;python_version>='3.12'",
+]
 dev = [
-    "autopep8==1.5.7",
+    "autopep8==2.3.2",
     "coverage>=7.0",
-    "flake8==5.0.4",
-    "Flake8-pyproject==1.2.3",
+    "flake8==7.5.0",
+    "Flake8-pyproject==1.2.4",
     "flake8-docstrings==1.7.0",
     "mypy==1.13",
     "lxml",
     "mock",
-    "mockito",
+    "mockito>=2.0",
     "pylint",
     "pytest",
     "pytest-mpl",
+    "uv==0.13.11",
 ]
 release = [
     "twine==3.2.0",
@@ -179,8 +190,10 @@ exclude = [
 [tool.isort]
 skip = [".gitignore"]
 
-[tool.pytest.ini]
-markers = "slow"
+[tool.pytest.ini_options]
+markers = [
+    "slow: long-running integration tests, deselected in CI with -k \"not slow\"",
+]
 
 [tool.mypy]
 

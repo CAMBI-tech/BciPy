@@ -379,7 +379,7 @@ def convert_to_mne(
         channel_map: Optional[List[int]] = None,
         channel_types: Optional[List[str]] = None,
         transform: Optional[Composition] = None,
-        montage: str = 'standard_1020',
+        montage: str = 'colin27_1020',
         volts: bool = False,
         remove_system_channels: bool = True) -> RawArray:
     """Convert to MNE.

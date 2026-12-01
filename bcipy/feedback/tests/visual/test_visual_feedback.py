@@ -1,7 +1,7 @@
 import unittest
 
 import psychopy
-from mockito import (any, mock, unstub, verify, verifyNoUnwantedInteractions,
+from mockito import (any, mock, unstub, verify, verifyExpectedInteractions,
                      verifyStubbedInvocationsAreUsed, when)
 
 from bcipy.feedback.visual.visual_feedback import StimuliType, VisualFeedback
@@ -34,7 +34,7 @@ class TestVisualFeedback(unittest.TestCase):
 
     def tearDown(self):
         verifyStubbedInvocationsAreUsed()
-        verifyNoUnwantedInteractions()
+        verifyExpectedInteractions()
         unstub()
 
     def test_feedback_type(self):

@@ -95,7 +95,7 @@ class RawDataEngine(DataEngine):
             )
             rows = []
             for i, source_dir in enumerate(self.source_dirs):
-                log.debug(f"{i+1}. {Path(source_dir).name}")
+                log.debug(f"{i + 1}. {Path(source_dir).name}")
                 extracted_data = self.data_processor.process(
                     source_dir, self.parameters)
                 self.data.append(extracted_data)

@@ -327,7 +327,7 @@ def calculate_eeg_gaze_fusion_acc(
             diff_list = []
             for idx, sym in enumerate(symbol_set):
                 # skip if there is no training example from the symbol
-                if time_average_per_symbol[sym] == []:
+                if len(time_average_per_symbol[sym]) == 0:
                     gaze_log_likelihoods[test_idx, idx] = - \
                         100000  # set a very small value
                 else:

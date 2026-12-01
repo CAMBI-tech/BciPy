@@ -13,6 +13,7 @@ from bcipy.signal.model.cross_validation import (cost_cross_validation_auc,
 from bcipy.signal.model.density_estimation import KernelDensityEstimate
 from bcipy.signal.model.dimensionality_reduction import MockPCA
 from bcipy.signal.model.pipeline import Pipeline
+from bcipy.signal.model.serialization import load_pickle
 
 
 class RdaKdeModel(SignalModel):
@@ -176,5 +177,5 @@ class RdaKdeModel(SignalModel):
     def load(self, path: Path):
         """Load pretrained model weights from `path`"""
         with open(path, "rb") as f:
-            self.model = pickle.load(f)
+            self.model = load_pickle(f)
         self._ready_to_predict = True

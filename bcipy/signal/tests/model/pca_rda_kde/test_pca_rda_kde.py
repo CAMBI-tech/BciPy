@@ -88,7 +88,9 @@ class TestPcaRdaKdeModelInternals(ModelSetup):
 
         # Output values should be correct
         expected = np.load(expected_output_folder / "test_pca.expected.npy")
-        self.assertTrue(np.allclose(x_reduced, expected))
+        # The sign of each principal component is arbitrary and differs between scikit-learn versions
+        signs = np.sign(np.sum(x_reduced * expected, axis=0))
+        self.assertTrue(np.allclose(x_reduced * signs, expected))
 
     @pytest.mark.slow
     @pytest.mark.mpl_image_compare(

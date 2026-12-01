@@ -4,7 +4,6 @@ import unittest
 from builtins import next
 
 from mock import mock_open, patch
-from past.builtins import map, range
 
 from bcipy.acquisition.datastream.generator import (file_data_generator,
                                                     generator_with_args,
@@ -71,7 +70,7 @@ class TestGenerator(unittest.TestCase):
         row_count = 100
         header = ['col1,col2,col3']
         data = list(mock_data(row_count, len(header)))
-        rows = map(lambda x: ','.join(map(str, x)), data)
+        rows = list(map(lambda x: ','.join(map(str, x)), data))
         test_data = '\n'.join(header + rows)
 
         with patch('bcipy.acquisition.datastream.generator.open',
@@ -88,7 +87,7 @@ class TestGenerator(unittest.TestCase):
         row_count = 100
         header = ['col1,col2,col3']
         data = list(mock_data(row_count, len(header)))
-        rows = map(lambda x: ','.join(map(str, x)), data)
+        rows = list(map(lambda x: ','.join(map(str, x)), data))
         test_data = '\n'.join(header + rows)
 
         with patch('bcipy.acquisition.datastream.generator.open',
@@ -107,7 +106,7 @@ class TestGenerator(unittest.TestCase):
 
         header = ['col1,col2,col3']
         data = list(mock_data(row_count, len(header)))
-        rows = map(lambda x: ','.join(map(str, x)), data)
+        rows = list(map(lambda x: ','.join(map(str, x)), data))
         test_data = '\n'.join(header + rows)
 
         with patch('bcipy.acquisition.datastream.generator.open',
@@ -129,7 +128,7 @@ class TestGenerator(unittest.TestCase):
         header = ['col1,col2,col3']
         data = [[float(cnum + rnum) for cnum in range(col_count)]
                 for rnum in range(row_count)]
-        rows = map(lambda x: ','.join(map(str, x)), data)
+        rows = list(map(lambda x: ','.join(map(str, x)), data))
         test_data = '\n'.join(header + rows)
 
         with patch('bcipy.acquisition.datastream.generator.open',

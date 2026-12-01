@@ -1,5 +1,7 @@
+import os
 from typing import Optional
 
+from textslinger.exceptions import InvalidLanguageModelException
 from textslinger.ngram import NGramLanguageModel
 
 from bcipy.config import LM_PATH
@@ -25,5 +27,15 @@ class NGramLanguageModelAdapter(LanguageModelAdapter):
 
     def _load_model(self) -> None:
         """Load the model itself using stored parameters"""
-        self.model = NGramLanguageModel(symbol_set=self.model_symbol_set,
-                                        lm_path=self.lm_path)
+        if not os.path.exists(self.lm_path):
+            raise InvalidLanguageModelException(f"{self.lm_path} does not exist")
+        model_alphabet = [symbol.lower() for symbol in self.model_symbol_set]
+        try:
+            self.model = NGramLanguageModel(lm_path=self.lm_path,
+                                            model_alphabet=model_alphabet)
+        except OSError as error:
+            if "compiled to support up to" in str(error):
+                raise InvalidLanguageModelException(
+                    f"{error}\nReinstall KenLM with a higher max order: "
+                    "MAX_ORDER=12 pip install --no-cache-dir --force-reinstall kenlm==0.3.0") from error
+            raise
