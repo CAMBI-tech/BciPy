@@ -140,7 +140,7 @@ def with_min_prob(symbol_probs: List[Tuple[str, float]],
     probabilities = np.array(probs)
 
     # Add new symbol and its probability
-    all_probs = np.append(probabilities, new_prob / (1 - new_prob))
+    all_probs: np.ndarray = np.append(probabilities, new_prob / (1 - new_prob))
     all_symbols = symbols + [new_sym]
 
     normalized = all_probs / sum(all_probs)

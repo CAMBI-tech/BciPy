@@ -1,8 +1,6 @@
 """Uniform language model"""
 from typing import Dict, List, Optional, Tuple, Union
 
-import numpy as np
-
 from bcipy.core.symbols import BACKSPACE_CHAR, DEFAULT_SYMBOL_SET
 from bcipy.exceptions import InvalidSymbolSetException
 from bcipy.language.main import CharacterLanguageModel
@@ -69,7 +67,7 @@ def equally_probable(
     """
     n_letters = len(alphabet)
     if not specified:
-        return np.full(n_letters, 1 / n_letters)
+        return [1 / n_letters] * n_letters
 
     # copy specified dict ignoring non-alphabet items
     overrides = {k: specified[k] for k in alphabet if k in specified}

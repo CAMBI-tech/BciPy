@@ -2,7 +2,7 @@
 import json
 import math
 from abc import ABC, abstractmethod
-from typing import Dict, List, Optional, Tuple, Union
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 from bcipy.config import DEFAULT_LM_PARAMETERS_PATH
 from bcipy.core.symbols import BACKSPACE_CHAR, SPACE_CHAR
@@ -13,7 +13,7 @@ class LanguageModelAdapter(ABC):
     """Abstract base class for textslinger language model adapters."""
 
     symbol_set: Optional[List[str]] = None
-    model = None
+    model: Any = None
 
     def predict_character(self, evidence: Union[str, List[str]]) -> List[Tuple]:
         """

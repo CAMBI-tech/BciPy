@@ -1,5 +1,5 @@
 from math import isclose
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 from textslinger.exceptions import InvalidLanguageModelException
 
@@ -79,7 +79,8 @@ class MixtureLanguageModelAdapter(LanguageModelAdapter):
 
     def _load_model(self) -> None:
         """Load the component models"""
-        components = []
+        assert self.symbol_set is not None, "symbol set must be set before loading the models"
+        components: List[Any] = []
         for lm_type, params in zip(self.lm_types, self.lm_params):
             if lm_type == "UNIFORM":
                 uniform = UniformComponent()
