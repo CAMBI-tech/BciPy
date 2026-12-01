@@ -156,7 +156,14 @@ pip install --upgrade pip
 pip install bcipy
 ```
 
-The CAUSAL, NGRAM and MIXTURE language models are optional and require Python 3.12. To install them, use `pip install bcipy[custom-lm]`, or `pip install -e ".[custom-lm]"` for an editable install.
+The CAUSAL, NGRAM and MIXTURE language models are optional and require Python 3.12. They use KenLM, which must first be built to support the 12-gram models BciPy uses. Install it, then BciPy with the `custom-lm` extra:
+
+```sh
+MAX_ORDER=12 pip install --no-cache-dir kenlm==0.3.0
+pip install bcipy[custom-lm]          # or, for an editable install: pip install -e ".[custom-lm]"
+```
+
+On Windows, run the first command in Git Bash, or in PowerShell use `$env:MAX_ORDER=12` before `pip install --no-cache-dir kenlm==0.3.0`. `--no-cache-dir` keeps pip from reusing a KenLM build with the default max order of 6.
 
 #### Make install
 

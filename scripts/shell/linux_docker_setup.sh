@@ -90,6 +90,11 @@ if [ "$CUDA_TORCH" != "true" ]; then
   python -m pip install "$TORCH_SPEC" --index-url https://download.pytorch.org/whl/cpu
 fi
 
+if python -c "import sys; sys.exit(sys.version_info < (3, 12))"; then
+  echo "==> Installing KenLM with max order 12 for the custom language models"
+  MAX_ORDER=12 python -m pip install --no-cache-dir kenlm==0.3.0
+fi
+
 echo "==> make dev-install"
 make dev-install
 

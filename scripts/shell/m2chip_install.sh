@@ -14,8 +14,8 @@ This script will install the following dependencies manually or via homebrew:
     - pyo
     - psychopy
 
-This script will also install the kenlm package with the max_order=12 option. This is necessary for
-the language model and tests to run.
+The optional custom language models also need KenLM built with a max order of 12 (see the README):
+    MAX_ORDER=12 pip install --no-cache-dir kenlm==0.3.0
 """
 
 xcode-select --install

@@ -2,6 +2,7 @@
 
 - Support Python 3.11 and 3.12; drop Python 3.9 and 3.10
 - Make the CAUSAL, NGRAM and MIXTURE language models optional: `pip install bcipy[custom-lm]` (Python 3.12)
+  - They need KenLM built with a max order of 12, installed first: `MAX_ORDER=12 pip install --no-cache-dir kenlm==0.3.0`
 - Upgrade textslinger to 0.5.0 and rewrite the language model adapters; remove the causal `max_completed` option
 - Upgrade dependencies, including numpy 2.4, torch 2.15, scipy 1.17, mne 1.13 and PsychoPy 2026.2.5
 - Upgrade pylsl to 1.19.1, which bundles liblsl; remove the system liblsl install

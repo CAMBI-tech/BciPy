@@ -30,6 +30,11 @@ jobs:
       run: |
         bash scripts/shell/linux_requirements.sh --headless
         python -m pip install --upgrade pip
+    - name: Install KenLM with max order 12 for the custom language models
+      if: matrix.python-version == '3.12'
+      shell: bash
+      run: |
+        MAX_ORDER=12 python -m pip install --no-cache-dir kenlm==0.3.0
     - name: Install dependencies
       run: |
         make dev-install
@@ -75,6 +80,11 @@ jobs:
     - name: update pip & install custom dependencies
       run: |
         python -m pip install --upgrade pip
+    - name: Install KenLM with max order 12 for the custom language models
+      if: matrix.python-version == '3.12'
+      shell: bash
+      run: |
+        MAX_ORDER=12 python -m pip install --no-cache-dir kenlm==0.3.0
     - name: install dependencies
       run: |
         make dev-install
@@ -113,6 +123,11 @@ jobs:
         brew uninstall cmake
         sh scripts/shell/m2chip_install.sh
         make install
+    - name: Install KenLM with max order 12 for the custom language models
+      if: matrix.python-version == '3.12'
+      shell: bash
+      run: |
+        MAX_ORDER=12 python -m pip install --no-cache-dir kenlm==0.3.0
     - name: install dependencies
       run: |
         make dev-install

@@ -30,5 +30,12 @@ class NGramLanguageModelAdapter(LanguageModelAdapter):
         if not os.path.exists(self.lm_path):
             raise InvalidLanguageModelException(f"{self.lm_path} does not exist")
         model_alphabet = [symbol.lower() for symbol in self.model_symbol_set]
-        self.model = NGramLanguageModel(lm_path=self.lm_path,
-                                        model_alphabet=model_alphabet)
+        try:
+            self.model = NGramLanguageModel(lm_path=self.lm_path,
+                                            model_alphabet=model_alphabet)
+        except OSError as error:
+            if "compiled to support up to" in str(error):
+                raise InvalidLanguageModelException(
+                    f"{error}\nReinstall KenLM with a higher max order: "
+                    "MAX_ORDER=12 pip install --no-cache-dir --force-reinstall kenlm==0.3.0") from error
+            raise

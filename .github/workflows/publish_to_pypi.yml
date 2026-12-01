@@ -24,6 +24,9 @@ jobs:
         brew update
         brew uninstall cmake
         sh scripts/shell/m2chip_install.sh
+    - name: Install KenLM with max order 12 for the custom language models
+      run: |
+        MAX_ORDER=12 python -m pip install --no-cache-dir kenlm==0.3.0
     - name: install dependencies
       run: |
         make dev-install
