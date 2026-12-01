@@ -398,10 +398,11 @@ def analyze_gaze(
         # Save model parameters which are time averages per symbol (time_average): Dict(np.array),
         # and centralized data points (centralized_gaze_data): (np.array) of shape N_inquiries x N_dims x N_timesamples
         model.fit(time_average, centralized_gaze_data)
-
+    
+    acc = 0.0 if testing_acc is None else testing_acc
     model.metadata = SignalModelMetadata(device_spec=device_spec,
                                          transform=None,
-                                         acc=testing_acc)
+                                         acc=acc)
     log.info("Training complete for Eyetracker model. Saving data...")
     save_model(
         model,
@@ -507,8 +508,12 @@ def offline_analysis(
 
             log.info(
                 f"EEG Accuracy: {eeg_acc}, Gaze Accuracy: {gaze_acc}, Fusion Accuracy: {fusion_acc}")
-            # The average gaze model accuracy:
-            avg_testing_acc_gaze = round(np.mean(gaze_acc), 3)
+        if gaze_acc is not None:
+            arr = np.asarray(gaze_acc, dtype=float).ravel()
+            if arr.size > 0 and not np.all(np.isnan(arr)):
+                avg_testing_acc_gaze = round(float(np.nanmean(arr)), 3)
+            else:
+                avg_testing_acc_gaze = 0.0
 
     # Ask the user if they want to proceed with full dataset model training
     models = []
