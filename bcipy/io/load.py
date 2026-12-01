@@ -8,7 +8,6 @@ including parameters, experiments, signal models, and session data.
 import json
 import logging
 import os
-import pickle
 from pathlib import Path
 from shutil import copyfile
 from time import localtime, strftime
@@ -24,6 +23,7 @@ from bcipy.exceptions import BciPyCoreException, InvalidExperimentException
 from bcipy.gui.file_dialog import ask_directory, ask_filename
 from bcipy.preferences import preferences
 from bcipy.signal.model import SignalModel
+from bcipy.signal.model.serialization import load_pickle
 
 log = logging.getLogger(SESSION_LOG_FILENAME)
 
@@ -215,7 +215,7 @@ def load_signal_models(directory: Optional[str] = None) -> List[SignalModel]:
     models = []
     for file_path in path.glob(f"*{SIGNAL_MODEL_FILE_SUFFIX}"):
         with open(file_path, "rb") as signal_file:
-            model = pickle.load(signal_file)
+            model = load_pickle(signal_file)
             log.info(f"Loading model {model}")
             models.append(model)
     return models
@@ -248,7 +248,7 @@ def load_signal_model(file_path: str) -> SignalModel:
         Reading pickled files is a potential security risk. Only load from trusted sources.
     """
     with open(file_path, "rb") as signal_file:
-        model = pickle.load(signal_file)
+        model = load_pickle(signal_file)
         log.info(f"Loading model {model}")
         return model
 

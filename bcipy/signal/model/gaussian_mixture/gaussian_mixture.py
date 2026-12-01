@@ -11,6 +11,7 @@ from sklearn.mixture import GaussianMixture
 from bcipy.core.stimuli import GazeReshaper
 from bcipy.exceptions import SignalException
 from bcipy.signal.model import SignalModel
+from bcipy.signal.model.serialization import load_pickle
 
 warnings.filterwarnings("ignore")  # ignore DeprecationWarnings from tensorflow
 
@@ -131,7 +132,7 @@ class GaussianProcess(SignalModel):
     def load(self, path: Path) -> SignalModel:
         """Load pretrained model from `path`"""
         with open(path, "rb") as f:
-            model = pickle.load(f)
+            model = load_pickle(f)
 
         return model
 
@@ -290,6 +291,6 @@ class GMIndividual(SignalModel):
     def load(self, path: Path) -> SignalModel:
         """Load pretrained model from `path`"""
         with open(path, "rb") as f:
-            model = pickle.load(f)
+            model = load_pickle(f)
 
         return model

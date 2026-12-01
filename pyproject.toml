@@ -24,7 +24,7 @@ classifiers = [
 
 dependencies = [
     "attrdict3==2.0.2",
-    "EDFlib-Python==1.0.8",
+    "edfio==0.4.18",
     "torch==2.15.0",
     "construct==2.10.70",
     "mne==1.13.2",
@@ -39,6 +39,7 @@ dependencies = [
     "arabic-reshaper==3.1.0;platform_system=='Linux'",
     "freetype-py==2.5.1;platform_system=='Linux'",
     "pyserial==3.5;platform_system=='Linux'",
+    "PyYAML==6.0.4;platform_system=='Linux'",
     "openpyxl==3.1.5",
     "numpy==2.4.6",
     "sounddevice==0.5.6",

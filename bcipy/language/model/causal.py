@@ -1,8 +1,6 @@
 import re
 from typing import Optional
 
-from textslinger.causal_subword import (CausalSubwordLanguageModel,
-                                        ConfigPredictCharactersSubword)
 from textslinger.exceptions import InvalidLanguageModelException
 from textslinger.helpers import Device, Precision
 
@@ -61,6 +59,9 @@ class CausalLanguageModelAdapter(LanguageModelAdapter):
 
     def _load_model(self) -> None:
         """Load the model itself using stored parameters"""
+        # Imported here so that importing BciPy does not load transformers and torch
+        from textslinger.causal_subword import CausalSubwordLanguageModel
+
         precision = Precision.FP16 if self.fp16 and self.lm_device == Device.CUDA else Precision.FP32
         try:
             self.model = CausalSubwordLanguageModel(
@@ -82,4 +83,6 @@ class CausalLanguageModelAdapter(LanguageModelAdapter):
 
     def prediction_options(self) -> dict:
         """Limit the search to beam_width hypotheses."""
+        from textslinger.causal_subword import ConfigPredictCharactersSubword
+
         return {"config": ConfigPredictCharactersSubword(max_active_hypotheses=self.beam_width)}

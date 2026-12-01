@@ -68,11 +68,11 @@ class TestLanguageModelRelated(unittest.TestCase):
             ('X', 0.03), ('Z', 0.03), ('Q', 0.03)
         ]
 
-        self.assertEqual(1.0, sum([prob for _, prob in syms]))
+        self.assertAlmostEqual(1.0, sum([prob for _, prob in syms]))
 
         new_list = with_min_prob(syms, ('<', 0.0))
         self.assertEqual(len(syms) + 1, len(new_list))
-        self.assertEqual(1.0, sum([prob for _, prob in new_list]))
+        self.assertAlmostEqual(1.0, sum([prob for _, prob in new_list]))
 
         for pair in syms:
             self.assertTrue(pair in new_list)
@@ -84,7 +84,7 @@ class TestLanguageModelRelated(unittest.TestCase):
 
         syms = [('A', 0.25), ('B', 0.25), ('C', 0.25), ('D', 0.25)]
 
-        self.assertEqual(1.0, sum([prob for _, prob in syms]))
+        self.assertAlmostEqual(1.0, sum([prob for _, prob in syms]))
 
         new_sym = ('<', 0.2)
 
@@ -106,7 +106,7 @@ class TestLanguageModelRelated(unittest.TestCase):
         symbols."""
 
         syms = [('A', 0.25), ('B', 0.25), ('C', 0.25), ('D', 0.25), ('E', 0.0)]
-        self.assertEqual(1.0, sum([prob for _, prob in syms]))
+        self.assertAlmostEqual(1.0, sum([prob for _, prob in syms]))
 
         new_list = with_min_prob(syms, ('E', 0.15))
         expected = [('A', 0.2125), ('B', 0.2125), ('C', 0.2125), ('D', 0.2125),

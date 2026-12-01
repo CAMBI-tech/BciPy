@@ -9,6 +9,8 @@
 - Add `scripts/shell/linux_docker_setup.sh` to run the Linux CI build locally
 - Add `make check-deps` to check that dependencies resolve on every supported platform
 - Handle displays without a readable refresh rate and CPUs without a brand name
+- Load signal models saved with older scikit-learn versions. scikit-learn does not guarantee that saved models work across versions, so retraining models saved with BciPy 2.0.1 or earlier (`bcipy-train`) is recommended
+- Replace `EDFlib-Python` with `edfio`, which mne now uses to export EDF files
 
 # 2.0.1
 
