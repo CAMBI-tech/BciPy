@@ -1,3 +1,15 @@
+# 2.0.2
+
+- Support Python 3.11 and 3.12; drop Python 3.9 and 3.10
+- Make the CAUSAL, NGRAM and MIXTURE language models optional: `pip install bcipy[custom-lm]` (Python 3.12)
+- Upgrade textslinger to 0.5.0 and rewrite the language model adapters; remove the causal `max_completed` option
+- Upgrade dependencies, including numpy 2.4, torch 2.15, scipy 1.17, mne 1.13 and PsychoPy 2026.2.5
+- Upgrade pylsl to 1.19.1, which bundles liblsl; remove the system liblsl install
+- Fix the Linux CI build: Ubuntu 22.04, PsychoPy installed without wxPython, and failed test runs no longer reported as passing
+- Add `scripts/shell/linux_docker_setup.sh` to run the Linux CI build locally
+- Add `make check-deps` to check that dependencies resolve on every supported platform
+- Handle displays without a readable refresh rate and CPUs without a brand name
+
 # 2.0.1
 
 - Update PsychoPy to 2025.1.1
