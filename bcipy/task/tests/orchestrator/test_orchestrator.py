@@ -1,8 +1,9 @@
 import json
 import logging
+import os
+import tempfile
 import unittest
 
-from mock import mock_open, patch
 from mockito import any, mock, unstub, verify, when
 
 from bcipy.config import DEFAULT_PARAMETERS_PATH
@@ -112,9 +113,11 @@ class TestSessionOrchestrator(unittest.TestCase):
     def test_orchestrator_multiple_copyphrases_loads_from_parameters_when_set(self):
         parameters = load_json_parameters(
             self.parameter_location, value_cast=True)
-        copy_phrase_location = "bcipy/parameters/experiments/phrases.json"
-        parameters['copy_phrases_location'] = copy_phrase_location
         mock_copy_phrases = {"Phrases": [["test", 0], ["test2", 1]]}
+        with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as phrases_file:
+            json.dump(mock_copy_phrases, phrases_file)
+        self.addCleanup(os.remove, phrases_file.name)
+        parameters['copy_phrases_location'] = phrases_file.name
         when(SessionOrchestrator)._init_orchestrator_save_folder(
             any()).thenReturn()
         when(SessionOrchestrator)._init_orchestrator_logger(
@@ -123,12 +126,10 @@ class TestSessionOrchestrator(unittest.TestCase):
         when(SessionOrchestrator)._init_task_logger(any()).thenReturn()
         when(SessionOrchestrator)._save_data().thenReturn()
 
-        with patch("builtins.open", mock_open(read_data=json.dumps(mock_copy_phrases))) as mock_file:
-            orchestrator = SessionOrchestrator(parameters=parameters)
+        orchestrator = SessionOrchestrator(parameters=parameters)
 
         # The orchestrator shuffles the phrases after loading them
         self.assertCountEqual(orchestrator.copyphrases, mock_copy_phrases['Phrases'])
-        mock_file.assert_any_call(copy_phrase_location, 'r')
 
     def test_orchestrator_save_data_multiple_copyphrases_saves_remaining_phrases(self):
         when(SessionOrchestrator)._init_orchestrator_save_folder(
