@@ -3,6 +3,7 @@
 shared across modules.
 """
 import importlib
+import importlib.metadata
 import logging
 import os
 import pkgutil
@@ -14,7 +15,6 @@ from enum import Enum
 from pathlib import Path
 from typing import Callable, List, NamedTuple, Optional
 
-import pkg_resources
 import psutil
 import pyglet
 import torch
@@ -132,7 +132,7 @@ def bcipy_version() -> str:
     Gets the current bcipy version. If the current instance of bcipy is a
     git repository, appends the current abbreviated sha hash.
     """
-    version: str = pkg_resources.get_distribution('bcipy').version
+    version: str = importlib.metadata.version('bcipy')
     sha_hash = git_hash()
 
     return f'{version} - {sha_hash}' if sha_hash else version

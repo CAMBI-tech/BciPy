@@ -97,7 +97,7 @@ if [ "$WITH_WX" = "true" ]; then
   echo "==> Installing wxPython and PsychoPy dependencies"
   apt-get install -y -qq libsdl2-2.0-0 libnotify4 >/dev/null
   python -m pip install -f https://extras.wxpython.org/wxPython4/extras/linux/gtk3/ubuntu-22.04/ wxPython==4.2.1
-  python -m pip install "$(grep -o "PsychoPy==[0-9.]*" pyproject.toml)"
+  python -m pip install -e . "$(grep -o "PsychoPy==[0-9.]*" pyproject.toml)"
 fi
 
 if [ "$MODE" = "shell" ]; then

@@ -109,7 +109,7 @@ For PsychoPy's full install, including wxPython, use the prebuilt wheel:
 ```sh
 sudo apt-get install -y libsdl2-2.0-0 libnotify4
 pip install -f https://extras.wxpython.org/wxPython4/extras/linux/gtk3/ubuntu-22.04/ wxPython==4.2.1
-pip install PsychoPy==2025.1.1
+pip install -e . PsychoPy==2025.1.1
 ```
 
 To run the Linux CI build locally in Docker, use `bash scripts/shell/linux_docker_setup.sh`. Run with `--help` to see options, such as the Python version or `--with-wx`.
@@ -174,7 +174,7 @@ The BciPy package may be used in two ways: via the command line interface (CLI) 
 To run the package, you will need to import the modules you want to use. For example, to run the the system info module, you can run the following:
 
 ```python
-from bcipy.helpers import system_utils
+from bcipy.helpers import utils as system_utils
 system_utils.get_system_info()
 ```
 

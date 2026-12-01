@@ -3,7 +3,7 @@ PSYCHOPY_REQ := $(shell grep -o 'PsychoPy==[0-9.]*' pyproject.toml)
 
 install:
 	pip install -e .
-ifeq ($(shell uname -s),Linux)
+ifeq ($(shell uname -s), Linux)
 	pip install --no-deps $(PSYCHOPY_REQ)
 endif
 
