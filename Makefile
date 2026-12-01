@@ -8,12 +8,24 @@ ifeq ($(shell uname -s), Linux)
 endif
 
 dev-install:
-	pip install -e ".[dev]"
+	pip install -e ".[dev,custom-lm]"
 	make install
 
 build:
 	pip install -e ".[release]"
 	python -m build --sdist --wheel
+
+# Check that the pinned dependencies resolve for each supported Python version and platform
+CHECK_PYTHON_VERSIONS := 3.11 3.12
+CHECK_PLATFORMS := x86_64-manylinux_2_35 x86_64-pc-windows-msvc aarch64-apple-darwin
+
+check-deps:
+	@for py in $(CHECK_PYTHON_VERSIONS); do for platform in $(CHECK_PLATFORMS); do \
+		echo "==> Python $$py on $$platform"; \
+		MACOSX_DEPLOYMENT_TARGET=14.0 uv pip compile pyproject.toml --extra dev --extra custom-lm \
+			--python-version $$py --python-platform $$platform --no-header -q -o /dev/null || exit 1; \
+	done; done
+	@echo "==> All dependencies resolve"
 
 test-all:
 	make coverage-report

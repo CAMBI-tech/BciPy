@@ -88,7 +88,7 @@ Memmott, T., Koçanaoğulları, A., Lawhead, M., Klee, D., Dudy, S., Fried-Oken,
 
 ## Dependencies
 
-This project requires Python 3.12.
+This project requires Python 3.11 or 3.12.
 
 It will run on the latest windows (10, 11), linux (ubuntu 22.04) and macos (Sonoma). Other versions may work as well, but are not guaranteed. To see supported versions and operating systems as of this release see our GitHub builds: [BciPy Builds](https://github.com/CAMBI-tech/BciPy/actions/workflows/main.yml). Please see notes below for additional OS specific dependencies before installation can be completed and reference our documentation here: <https://bcipy.github.io/hardware-os-config/>
 
@@ -156,6 +156,8 @@ pip install --upgrade pip
 pip install bcipy
 ```
 
+The CAUSAL, NGRAM and MIXTURE language models are optional and require Python 3.12. To install them, use `pip install bcipy[custom-lm]`, or `pip install -e ".[custom-lm]"` for an editable install.
+
 #### Make install
 
 Alternately, if [Make](http://www.mingw.org/) is installed, you may run the follow command to install:
@@ -163,6 +165,12 @@ Alternately, if [Make](http://www.mingw.org/) is installed, you may run the foll
 ```sh
 # install in development mode with all testing and demo dependencies
 make dev-install
+```
+
+After changing dependency versions in `pyproject.toml`, check that they resolve for every supported Python version and platform:
+
+```sh
+make check-deps
 ```
 
 ## Usage

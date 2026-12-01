@@ -6,11 +6,9 @@ from typing import Callable, Dict, List, Tuple
 import numpy as np
 
 from bcipy.core.symbols import alphabet
-from bcipy.exceptions import LanguageModelNameInUseException
+from bcipy.exceptions import (LanguageModelNameInUseException,
+                              LanguageModelNotInstalledException)
 from bcipy.language.main import LanguageModel
-from bcipy.language.model.causal import CausalLanguageModelAdapter
-from bcipy.language.model.mixture import MixtureLanguageModelAdapter
-from bcipy.language.model.ngram import NGramLanguageModelAdapter
 from bcipy.language.model.oracle import OracleLanguageModel
 from bcipy.language.model.uniform import UniformLanguageModel
 
@@ -21,12 +19,23 @@ from bcipy.language.model.uniform import UniformLanguageModel
 # flake8: noqa
 
 VALID_LANGUAGE_MODELS: Dict[str, Callable[[], LanguageModel]] = {
-    "CAUSAL": CausalLanguageModelAdapter,
-    "NGRAM": NGramLanguageModelAdapter,
-    "MIXTURE": MixtureLanguageModelAdapter,
     "ORACLE": OracleLanguageModel,
     "UNIFORM": UniformLanguageModel
 }
+
+# Models that require the custom-lm extra: pip install bcipy[custom-lm]
+CUSTOM_LANGUAGE_MODELS = ["CAUSAL", "NGRAM", "MIXTURE"]
+try:
+    from bcipy.language.model.causal import CausalLanguageModelAdapter
+    from bcipy.language.model.mixture import MixtureLanguageModelAdapter
+    from bcipy.language.model.ngram import NGramLanguageModelAdapter
+    VALID_LANGUAGE_MODELS.update({
+        "CAUSAL": CausalLanguageModelAdapter,
+        "NGRAM": NGramLanguageModelAdapter,
+        "MIXTURE": MixtureLanguageModelAdapter,
+    })
+except ImportError:
+    pass
 
 
 def language_models_by_name() -> Dict[str, Callable[[], LanguageModel]]:
@@ -58,7 +67,11 @@ def init_language_model(parameters: dict) -> LanguageModel:
     """
 
     language_models = language_models_by_name()
-    model = language_models[parameters.get("lang_model_type", "UNIFORM")]
+    model_type = parameters.get("lang_model_type", "UNIFORM")
+    if model_type in CUSTOM_LANGUAGE_MODELS and model_type not in language_models:
+        raise LanguageModelNotInstalledException(
+            f"The {model_type} language model requires Python 3.12+ and: pip install bcipy[custom-lm]")
+    model = language_models[model_type]
 
     # introspect the model arguments to determine what parameters to pass.
     args = inspect.signature(model).parameters.keys()

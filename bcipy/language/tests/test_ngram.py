@@ -5,7 +5,9 @@ import unittest
 from operator import itemgetter
 
 import pytest
-from textslinger.exceptions import InvalidLanguageModelException
+
+pytest.importorskip("textslinger")
+from textslinger.exceptions import InvalidLanguageModelException  # noqa: E402
 
 from bcipy.core.symbols import BACKSPACE_CHAR, DEFAULT_SYMBOL_SET, SPACE_CHAR
 from bcipy.exceptions import InvalidSymbolSetException

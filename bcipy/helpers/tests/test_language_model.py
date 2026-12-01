@@ -1,12 +1,23 @@
 """Unit test for language model helper"""
 import unittest
 from collections import Counter
+from unittest.mock import patch
 
-from bcipy.helpers.language_model import histogram, norm_domain, with_min_prob
+from bcipy.exceptions import LanguageModelNotInstalledException
+from bcipy.helpers.language_model import (VALID_LANGUAGE_MODELS, histogram,
+                                          init_language_model, norm_domain,
+                                          with_min_prob)
 
 
 class TestLanguageModelRelated(unittest.TestCase):
     """Tests for language model helper"""
+
+    def test_custom_model_not_installed(self):
+        """Selecting a custom model without the custom-lm extra raises a clear error."""
+        available = {k: v for k, v in VALID_LANGUAGE_MODELS.items() if k != "CAUSAL"}
+        with patch.dict(VALID_LANGUAGE_MODELS, available, clear=True):
+            with self.assertRaises(LanguageModelNotInstalledException):
+                init_language_model({"lang_model_type": "CAUSAL"})
 
     def test_norm_domain(self):
         """Test conversion from negative log likelihood to prob."""
