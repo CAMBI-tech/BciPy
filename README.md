@@ -99,6 +99,7 @@ You will need to install the prerequisites defined in `scripts/shell/linux_requi
 On Linux, PsychoPy is installed without its dependencies to avoid wxPython, which has no Linux wheels on PyPI. `make install` does this for you, or run:
 
 ```sh
+pip install --upgrade pip
 pip install -e .
 pip install --no-deps PsychoPy==2025.1.1
 ```
@@ -142,6 +143,7 @@ If wanting to run the GUI or make changes to the code, you will need to install 
 3. Install BciPy in development mode.
 
   ```sh
+    pip install --upgrade pip
     pip install -e .
   ```
 
@@ -150,6 +152,7 @@ If wanting to run the GUI or make changes to the code, you will need to install 
 If you do not want to run the GUI or make changes to the code, you can install BciPy from PyPi. This will install the package and all dependencies, but will not link it to your local directory. This means that any changes you make to the code will not be reflected in your local installation. This is the recommended installation method if wanting to use the modules without making changes to the BciPy code.
 
 ```sh
+pip install --upgrade pip
 pip install bcipy
 ```
 
