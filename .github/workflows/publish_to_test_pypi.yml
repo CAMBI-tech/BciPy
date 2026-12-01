@@ -24,7 +24,6 @@ jobs:
         brew update
         brew uninstall cmake
         sh scripts/shell/m2chip_install.sh
-        brew install labstreaminglayer/tap/lsl
     - name: install dependencies
       run: |
         make dev-install

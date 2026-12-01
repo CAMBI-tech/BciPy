@@ -23,6 +23,7 @@ Memmott, T., Koçanaoğulları, A., Lawhead, M., Klee, D., Dudy, S., Fried-Oken,
   - [Table of Contents](#table-of-contents)
   - [Dependencies](#dependencies)
     - [Linux](#linux)
+    - [LabStreamingLayer (LSL)](#labstreaminglayer-lsl)
     - [Windows](#windows)
     - [Mac](#mac)
   - [Installation](#installation)
@@ -93,7 +94,28 @@ It will run on the latest windows (10, 11), linux (ubuntu 22.04) and macos (Sono
 
 ### Linux
 
-You will need to install the prerequisites defined in `scripts\shell\linux_requirements.sh` as well as `pip install attrdict3`.
+You will need to install the prerequisites defined in `scripts/shell/linux_requirements.sh` (tested on Ubuntu 22.04). Use `--headless` to also install `xvfb` for running without a display.
+
+On Linux, PsychoPy is installed without its dependencies to avoid wxPython, which has no Linux wheels on PyPI. `make install` does this for you, or run:
+
+```sh
+pip install -e .
+pip install --no-deps PsychoPy==2025.1.1
+```
+
+For PsychoPy's full install, including wxPython, use the prebuilt wheel:
+
+```sh
+sudo apt-get install -y libsdl2-2.0-0 libnotify4
+pip install -f https://extras.wxpython.org/wxPython4/extras/linux/gtk3/ubuntu-22.04/ wxPython==4.2.1
+pip install PsychoPy==2025.1.1
+```
+
+To run the Linux CI build locally in Docker, use `bash scripts/shell/linux_docker_test.sh`. Run with `--help` to see options, such as the Python version or `--with-wx`.
+
+### LabStreamingLayer (LSL)
+
+No separate install of `liblsl` is required; `pylsl` includes it. On unsupported platforms, install it from the [liblsl releases](https://github.com/sccn/liblsl/releases) and set `PYLSL_LIB` to its location.
 
 ### Windows
 

@@ -1,7 +1,7 @@
 """Utility functions for connecting to an LSL Stream"""
 from typing import Optional
 
-from pylsl import StreamInfo, resolve_stream
+from pylsl import StreamInfo, resolve_byprop
 
 from bcipy.acquisition.devices import DEFAULT_DEVICE_TYPE, DeviceSpec
 from bcipy.acquisition.protocols.lsl.lsl_connector import channel_names
@@ -28,7 +28,7 @@ def resolve_device_stream(
         Exception: If an LSL stream with the specified content type is not found.
     """
     content_type = device_spec.content_type if device_spec else DEFAULT_DEVICE_TYPE
-    streams = resolve_stream('type', content_type)
+    streams = resolve_byprop('type', content_type)
     if not streams:
         raise Exception(
             f'LSL Stream not found for content type {content_type}')

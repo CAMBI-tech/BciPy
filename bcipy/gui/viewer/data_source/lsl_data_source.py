@@ -21,7 +21,7 @@ class LslDataSource(DataSource):
         print('Waiting for LSL EEG data stream...')
         self.stream_type = stream_type
         self.max_timeout_seconds = max_timeout_seconds
-        streams = pylsl.resolve_stream('type', self.stream_type)
+        streams = pylsl.resolve_byprop('type', self.stream_type)
         self.inlet = pylsl.StreamInlet(streams[0])
         self.device_spec = device_from_metadata(self.inlet.info())
 

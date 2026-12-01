@@ -87,6 +87,19 @@ class TestSystemUtilsAlerts(unittest.TestCase):
         verify(display, times=1).get_default_screen()
         verify(screen, times=1).get_mode()
 
+    def test_get_screen_info_without_display_mode(self):
+        """Test that the refresh rate is 0.0 when the display mode cannot be queried."""
+        display = mock()
+        screen = mock()
+        screen.width = 1920
+        screen.height = 1080
+        when(canvas).get_display().thenReturn(display)
+        when(display).get_default_screen().thenReturn(screen)
+        when(screen).get_mode().thenReturn(None)
+        expected = ScreenInfo(width=1920, height=1080, rate=0.0)
+        self.assertEqual(get_screen_info(), expected)
+        verify(screen, times=1).get_mode()
+
 
 if __name__ == "__main__":
     unittest.main()

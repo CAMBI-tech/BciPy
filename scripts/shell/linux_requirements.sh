@@ -1,24 +1,44 @@
 #!/bin/bash
 ###### Install Common Linux Requirements #######
+# Usage: bash scripts/shell/linux_requirements.sh [--headless]
+set -euo pipefail
 
-sudo apt-get update
-sudo apt-get install libgtk-3-dev
-# python install (ubuntu comes with python3)
-# sudo apt-get install python3
-# sudo apt-get install python3-pip
-sudo apt-get install freeglut3-dev
-sudo apt-get install freetype*
-sudo apt-get install portaudio*
-sudo apt-get install libsndfile*
-sudo apt-get install xvfb
+HEADLESS=false
+for arg in "$@"; do
+  case "$arg" in
+    --headless) HEADLESS=true ;;
+    *) echo "Unknown option: $arg" >&2; exit 1 ;;
+  esac
+done
+
+SUDO=""
+if [ "$(id -u)" -ne 0 ]; then
+  SUDO="sudo"
+fi
+
+export DEBIAN_FRONTEND=noninteractive
+
+$SUDO apt-get update
+$SUDO apt-get install -y \
+  build-essential \
+  libgtk-3-dev \
+  freeglut3-dev \
+  libfreetype6-dev \
+  portaudio19-dev \
+  libsndfile1-dev \
+  libxcb-cursor0 \
+  libxkbcommon-x11-0 \
+  libxcb-icccm4 \
+  libxcb-keysyms1 \
+  libxcb-shape0 \
+  libxcb-xkb1
+
+# run headless without a display connected. All commands must have xvfb-run preceding them.
+# ex. $ xvfb-run pytest
+if [ "$HEADLESS" = true ]; then
+  $SUDO apt-get install -y xvfb
+fi
 
 # Dev packages may be required. Uncomment the correct version.
-# Python 3.7
-# sudo apt-get install python3.7-tk python3.7-dev 
-# Python 3.8
-# sudo apt-get install python3.8-tk python3.8-dev 
-# Python 3.9
-# sudo apt-get install python3.9-tk python3.9-dev
-
-# run headless without a display connected. All commands must have xvfb-run preceeding them. 
-# ex. $ xvfb-run pytest
+# sudo apt-get install -y python3.9-tk python3.9-dev
+# sudo apt-get install -y python3.10-tk python3.10-dev

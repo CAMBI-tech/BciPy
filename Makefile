@@ -1,5 +1,11 @@
+# On Linux, PsychoPy is installed without dependencies to skip wxPython
+PSYCHOPY_REQ := $(shell grep -o 'PsychoPy==[0-9.]*' pyproject.toml)
+
 install:
 	pip install -e .
+ifeq ($(shell uname -s),Linux)
+	pip install --no-deps $(PSYCHOPY_REQ)
+endif
 
 dev-install:
 	pip install -e ".[dev]"

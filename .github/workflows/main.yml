@@ -14,7 +14,7 @@ on:
 jobs:
   build-ubuntu:
 
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     strategy:
       fail-fast: false
       matrix:
@@ -28,16 +28,8 @@ jobs:
         python-version: ${{ matrix.python-version }}
     - name: Update OS, pip & install custom dependencies
       run: |
-        sudo apt-get update
-        sudo apt-get install libgtk-3-dev
-        sudo apt-get install freeglut3-dev
-        sudo apt-get install freetype*
-        sudo apt-get install portaudio*
-        sudo apt-get install libsndfile*
-        sudo apt-get install xvfb
+        bash scripts/shell/linux_requirements.sh --headless
         python -m pip install --upgrade pip
-        pip install attrdict3
-        conda install -c conda-forge liblsl
     - name: Install dependencies
       run: |
         make dev-install
@@ -45,16 +37,19 @@ jobs:
       if: always()
       run: |
         set +e
-        xvfb-run coverage run --branch --source=bcipy -m pytest --mpl -k "not slow"
-        if [ $? -eq 0 ]
-        then 
+        rm -f pytest-report.xml
+        xvfb-run -a coverage run --branch --source=bcipy -m pytest --mpl -k "not slow" --junitxml=pytest-report.xml
+        rc=$?
+        if [ $rc -eq 0 ]
+        then
           echo "Ubuntu run complete!"
-        elif [ $? -eq 134 ]
+        elif [ $rc -eq 134 ] && [ -f pytest-report.xml ] && ! grep -qE '(failures|errors)="[1-9]' pytest-report.xml
         then
           echo "Ubuntu tests run successfully, memory issues may be present"
           exit 0
-        else 
-          echo "Ubuntu test failure"
+        else
+          echo "Ubuntu test failure (exit code $rc)"
+          exit $rc
         fi
     - name: type-check
       run: |
@@ -117,7 +112,6 @@ jobs:
         brew update
         brew uninstall cmake
         sh scripts/shell/m2chip_install.sh
-        brew install labstreaminglayer/tap/lsl
         make install
     - name: install dependencies
       run: |
