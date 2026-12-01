@@ -3,7 +3,7 @@
 # Mirrors the build-ubuntu job in .github/workflows/main.yml on Ubuntu 22.04.
 #
 # Usage: bash scripts/shell/linux_docker_setup.sh [options]
-#   -p, --python VERSION   Python version (default: 3.10)
+#   -p, --python VERSION   Python version (default: 3.12)
 #   -s, --shell            Set up, then open a shell instead of running the tests
 #   --cuda-torch           Install the CUDA torch wheel like CI (default: CPU-only, ~3GB smaller)
 #   --with-wx              Also install wxPython and PsychoPy's full dependencies
@@ -14,7 +14,7 @@
 set -euo pipefail
 
 ###### Options #######
-PYTHON_VERSION="3.10"
+PYTHON_VERSION="3.12"
 MODE="test"
 CUDA_TORCH=false
 WITH_WX=false
@@ -96,7 +96,7 @@ make dev-install
 if [ "$WITH_WX" = "true" ]; then
   echo "==> Installing wxPython and PsychoPy dependencies"
   apt-get install -y -qq libsdl2-2.0-0 libnotify4 >/dev/null
-  python -m pip install -f https://extras.wxpython.org/wxPython4/extras/linux/gtk3/ubuntu-22.04/ wxPython==4.2.1
+  python -m pip install -f https://extras.wxpython.org/wxPython4/extras/linux/gtk3/ubuntu-22.04/ wxPython==4.2.2
   python -m pip install -e . "$(grep -o "PsychoPy==[0-9.]*" pyproject.toml)"
 fi
 

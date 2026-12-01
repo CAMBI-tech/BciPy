@@ -88,7 +88,7 @@ Memmott, T., Koçanaoğulları, A., Lawhead, M., Klee, D., Dudy, S., Fried-Oken,
 
 ## Dependencies
 
-This project requires Python 3.9, 3.10 or 3.11.
+This project requires Python 3.12.
 
 It will run on the latest windows (10, 11), linux (ubuntu 22.04) and macos (Sonoma). Other versions may work as well, but are not guaranteed. To see supported versions and operating systems as of this release see our GitHub builds: [BciPy Builds](https://github.com/CAMBI-tech/BciPy/actions/workflows/main.yml). Please see notes below for additional OS specific dependencies before installation can be completed and reference our documentation here: <https://bcipy.github.io/hardware-os-config/>
 
@@ -108,7 +108,7 @@ For PsychoPy's full install, including wxPython, use the prebuilt wheel:
 
 ```sh
 sudo apt-get install -y libsdl2-2.0-0 libnotify4
-pip install -f https://extras.wxpython.org/wxPython4/extras/linux/gtk3/ubuntu-22.04/ wxPython==4.2.1
+pip install -f https://extras.wxpython.org/wxPython4/extras/linux/gtk3/ubuntu-22.04/ wxPython==4.2.2
 pip install -e . PsychoPy==2025.1.1
 ```
 

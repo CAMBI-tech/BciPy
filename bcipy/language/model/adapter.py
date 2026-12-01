@@ -1,7 +1,8 @@
 """Defines the language model adapter base class."""
 import json
+import math
 from abc import ABC, abstractmethod
-from typing import List, Optional, Tuple, Union
+from typing import Dict, List, Optional, Tuple, Union
 
 from bcipy.config import DEFAULT_LM_PARAMETERS_PATH
 from bcipy.core.symbols import BACKSPACE_CHAR, SPACE_CHAR
@@ -30,22 +31,41 @@ class LanguageModelAdapter(ABC):
 
         assert self.model is not None, "language model does not exist!"
 
-        context = "".join(evidence)
-        converted_context = context.replace(SPACE_CHAR, ' ')
-
-        # TODO: If toolkit dependency is updated to >=1.0.0, this will need to change to predict_character()
-        next_char_pred = dict(self.model.predict(list(converted_context)))
+        context = "".join(evidence).replace(SPACE_CHAR, ' ')
+        next_char_pred = self.predict_model_symbols(context)
 
         # Replace space with special space
         if ' ' in next_char_pred:
-            next_char_pred[SPACE_CHAR] = next_char_pred[' ']
-            del next_char_pred[' ']
+            next_char_pred[SPACE_CHAR] = next_char_pred.pop(' ')
 
         # Add backspace, but return prob 0 from the lm
         next_char_pred[BACKSPACE_CHAR] = 0.0
 
         return list(sorted(next_char_pred.items(),
                     key=lambda item: item[1], reverse=True))
+
+    def predict_model_symbols(self, context: str) -> Dict[str, float]:
+        """Probability of each model symbol following the context, normalized over the model symbols."""
+        result = self.model.predict_characters(
+            self.model_context(context),
+            output_characters=self.model_symbol_set,
+            **self.prediction_options())
+        log_masses = {prediction.character: prediction.probability.log_retained_joint_mass
+                      for prediction in result.predictions}
+        masses = {symbol: math.exp(log_masses.get(symbol.lower(), -math.inf))
+                  for symbol in self.model_symbol_set}
+        total = sum(masses.values())
+        if total == 0:
+            return {symbol: 1 / len(masses) for symbol in masses}
+        return {symbol: mass / total for symbol, mass in masses.items()}
+
+    def model_context(self, context: str) -> str:
+        """Text passed to the model as left context."""
+        return context
+
+    def prediction_options(self) -> dict:
+        """Extra keyword arguments for the model's predict_characters call."""
+        return {}
 
     def _load_parameters(self) -> None:
         with open(DEFAULT_LM_PARAMETERS_PATH, 'r',
