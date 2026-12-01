@@ -2,7 +2,7 @@
 ###### Run the Linux CI build locally in Docker #######
 # Mirrors the build-ubuntu job in .github/workflows/main.yml on Ubuntu 22.04.
 #
-# Usage: bash scripts/shell/linux_docker_test.sh [options]
+# Usage: bash scripts/shell/linux_docker_setup.sh [options]
 #   -p, --python VERSION   Python version (default: 3.10)
 #   -s, --shell            Set up, then open a shell instead of running the tests
 #   --cuda-torch           Install the CUDA torch wheel like CI (default: CPU-only, ~3GB smaller)

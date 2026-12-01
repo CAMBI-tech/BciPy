@@ -111,7 +111,7 @@ pip install -f https://extras.wxpython.org/wxPython4/extras/linux/gtk3/ubuntu-22
 pip install PsychoPy==2025.1.1
 ```
 
-To run the Linux CI build locally in Docker, use `bash scripts/shell/linux_docker_test.sh`. Run with `--help` to see options, such as the Python version or `--with-wx`.
+To run the Linux CI build locally in Docker, use `bash scripts/shell/linux_docker_setup.sh`. Run with `--help` to see options, such as the Python version or `--with-wx`.
 
 ### LabStreamingLayer (LSL)
 
