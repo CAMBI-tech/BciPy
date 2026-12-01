@@ -1,8 +1,10 @@
 """Tests for loading pickled signal models"""
 import unittest
+import warnings
 from pathlib import Path
 
 import numpy as np
+from sklearn.exceptions import InconsistentVersionWarning
 
 from bcipy.signal.model import PcaRdaKdeModel
 from bcipy.signal.model.serialization import load_pickle
@@ -18,7 +20,9 @@ class TestLoadPickle(unittest.TestCase):
 
     def test_load_model_saved_with_older_scikit_learn(self):
         """A model saved with an older scikit-learn loads and makes the same predictions."""
-        with open(MODEL_2_0_1, "rb") as file:
+        with open(MODEL_2_0_1, "rb") as file, warnings.catch_warnings():
+            # Loading a model saved with an older scikit-learn is what this test checks
+            warnings.simplefilter("ignore", InconsistentVersionWarning)
             model = load_pickle(file)
         self.assertIsInstance(model, PcaRdaKdeModel)
 

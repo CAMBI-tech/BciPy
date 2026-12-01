@@ -2,8 +2,7 @@
 import unittest
 
 import psychopy
-from mockito import (any, mock, unstub, verify, verifyNoUnwantedInteractions,
-                     when)
+from mockito import any, mock, unstub, verify, verifyExpectedInteractions, when
 
 from bcipy.display import InformationProperties, StimuliProperties
 from bcipy.display.components.task_bar import TaskBar
@@ -97,7 +96,7 @@ class TestMatrixDisplay(unittest.TestCase):
         when(self.matrix)._trigger_pulse().thenReturn()
 
     def tearDown(self):
-        verifyNoUnwantedInteractions()
+        verifyExpectedInteractions()
         # verifyStubbedInvocationsAreUsed()
         unstub()
 

@@ -42,7 +42,7 @@ class ChannelSpec(NamedTuple):
         fields = ['name', 'label', 'type', 'units']
         items = [(field, self.__getattribute__(field)) for field in fields]
         props = [f"{key}='{val}'" for key, val in items if val]
-        return f"ChannelSpec({ ', '.join(props) })"
+        return f"ChannelSpec({', '.join(props)})"
 
 
 def channel_spec(channel: Union[str, Dict[str, Any], ChannelSpec]) -> ChannelSpec:
@@ -210,7 +210,7 @@ class DeviceSpec:
             return f"'{value}'" if isinstance(value, str) else value
 
         props = [f"{name}={quoted_value(name)}" for name in names]
-        return f"DeviceSpec({ ', '.join(props) })"
+        return f"DeviceSpec({', '.join(props)})"
 
     def _validate_excluded_channels(self) -> None:
         """Warns if any excluded channels are not found in the device's channel list.
@@ -263,7 +263,6 @@ def load(config_path: Path = Path(DEFAULT_CONFIG), replace: bool = False) -> Dic
     Returns:
         Dict[str, DeviceSpec]: A dictionary of loaded `DeviceSpec` objects, keyed by device name.
     """
-    global _SUPPORTED_DEVICES
 
     if config_path.is_file():
         with open(config_path, 'r', encoding=DEFAULT_ENCODING) as json_file:
@@ -283,7 +282,6 @@ def preconfigured_devices() -> Dict[str, 'DeviceSpec']:
     Returns:
         Dict[str, DeviceSpec]: A dictionary of preconfigured `DeviceSpec` objects.
     """
-    global _SUPPORTED_DEVICES
     if not _SUPPORTED_DEVICES:
         load()
     return _SUPPORTED_DEVICES

@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 import psychopy
-from mockito import (mock, unstub, verify, verifyNoUnwantedInteractions,
+from mockito import (mock, unstub, verify, verifyExpectedInteractions,
                      verifyStubbedInvocationsAreUsed, when)
 
 from bcipy.display import InformationProperties, StimuliProperties
@@ -50,7 +50,7 @@ class TestRSVPDisplay(unittest.TestCase):
                                 self.task_bar_mock, self.info)
 
     def tearDown(self):
-        verifyNoUnwantedInteractions()
+        verifyExpectedInteractions()
         verifyStubbedInvocationsAreUsed()
         unstub()
 
@@ -95,7 +95,7 @@ class TestRSVPDisplayInquiryPreview(unittest.TestCase):
         self.rsvp = None
 
     def tearDown(self):
-        verifyNoUnwantedInteractions()
+        verifyExpectedInteractions()
         verifyStubbedInvocationsAreUsed()
         unstub()
 
