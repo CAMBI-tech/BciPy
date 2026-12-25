@@ -1,4 +1,5 @@
 import os
+import tempfile
 import unittest
 from unittest.mock import mock_open, patch
 
@@ -184,6 +185,18 @@ class TestTriggerHandler(unittest.TestCase):
                 TriggerHandler(self.path_name, self.file_name,
                                FlushFrequency.END)
         os.remove(self.file)
+
+    def test_file_exist_exception_in_another_directory(self):
+        with tempfile.TemporaryDirectory() as path_name:
+            file_path = os.path.join(path_name, f'{self.file_name}.txt')
+            with open(file_path, 'w', encoding=self.handler.encoding) as existing:
+                existing.write('A nontarget 1\n')
+
+            with self.assertRaises(Exception):
+                TriggerHandler(path_name, self.file_name, FlushFrequency.END)
+
+            with open(file_path, 'r', encoding=self.handler.encoding) as existing:
+                self.assertEqual(existing.read(), 'A nontarget 1\n')
 
     def test_add_triggers_returns_list_of_triggers(self):
         trigger = Trigger('A', TriggerType.NONTARGET, 1)
