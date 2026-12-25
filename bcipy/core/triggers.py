@@ -504,8 +504,8 @@ class TriggerHandler:
         self.file_path = f'{self.path}/{self.file_name}'
         self.flush = flush
 
-        if os.path.exists(self.file_name):
-            raise Exception(f"[{self.file_name}] already exists, any writing "
+        if os.path.exists(self.file_path):
+            raise Exception(f"[{self.file_path}] already exists, any writing "
                             "will overwrite data in the existing file.")
 
         self.file = open(self.file_path, 'w+', encoding=self.encoding)
